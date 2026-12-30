@@ -1,0 +1,37 @@
+{
+  "name": "inpulse-e2e",
+  "version": "1.0.0",
+  "description": "Playwright E2E regression suite for Inpulse Recruit staging",
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:public": "playwright test --project=public",
+    "test:mocked": "playwright test --project=mocked",
+    "test:candidate": "playwright test --project=candidate",
+    "test:hr": "playwright test --project=hr",
+    "test:tpo": "playwright test --project=tpo",
+    "test:internal": "playwright test --project=internal",
+    "test:journeys": "playwright test --project=journeys",
+    "test:api": "playwright test --project=api",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit -p .",
+    "test:auth": "playwright test --project=auth",
+    "test:gigs": "playwright test tests/candidate/gigs.spec.ts tests/hr/hr-gigs.spec.ts tests/hr/hr-ai-listing-builder.spec.ts",
+    "test:mindset": "playwright test tests/candidate/mindset-assessments.spec.ts",
+    "test:quality": "playwright test --project=public-quality --project=candidate-quality --project=hr-quality",
+    "test:a11y": "playwright test tests/quality --grep-invert Performance",
+    "test:cross": "playwright test --project=*-firefox --project=*-webkit --project=*-pixel7 --project=*-iphone14",
+    "test:desktop": "E2E_CROSS_BROWSER=0 playwright test",
+    "test:perf": "playwright test tests/quality tests/api/perf.spec.ts --grep Performance|response"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6",
+    "dotenv": "^18.0.10",
+    "typescript": "^7.0.2"
+  },
+  "private": true
+}
